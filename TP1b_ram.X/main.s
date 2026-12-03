@@ -6,7 +6,7 @@
 ;LED5 port 16 : RC5/ANC5
 ;LED6 port 17 : RC6/ANC6/TX1
 ;LED7 port 18 : RC7/ANC7/RX1
-    
+;Le programmme peut s'apparenter à un soft timaer car ça mesure le temps à base de tour de boucle dans le logiciel
     
 PROCESSOR 18F25K40
 #include <xc.inc>
@@ -18,8 +18,8 @@ config WDTE = OFF              ; Desactiver le watchdog	timer
 	
 PSECT   code, abs
    
-VAL_L equ 0x00
-VAL_H equ 0x01
+OCT_L equ 0x00
+OCT_H equ 0x01
 ; Vecteur de reset =============================================================
 org     0x000
 goto init 
@@ -37,20 +37,21 @@ org 0x100
 
 init:
     ; Initialisation
+    clrf OCT_L
+    clrf OCT_H
     clrf TRISC
     clrf LATC
-    clrf VAL_L
-    clrf VAL_H
+    
     
     goto loop
 
 loop:
     ; Boucle infinie
-    incf VAL_L,1
+    incf OCT_L,1
     btfsc STATUS,2
-    incf VAL_H,1
+    incf OCT_H,1
     
-    movff VAL_H,LATC
+    movff OCT_H,LATC
     
     
     goto loop
