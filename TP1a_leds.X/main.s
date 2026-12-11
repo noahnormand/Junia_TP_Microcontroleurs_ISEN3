@@ -1,48 +1,44 @@
-; La led 0 est connecté sur le port 11 de ANC0/RC0
-    
-    
+; TP1a : on allume LD0
+; LD0 est branchee sur RC0 (port 11 du PIC : RC0/ANC0)
+
 PROCESSOR 18F25K40
 #include <xc.inc>
 
 ; Configuration ================================================================
 config FEXTOSC = OFF           ; Pas de source d'horloge externe
 config RSTOSC = HFINTOSC_64MHZ ; Horloge interne de 64 MHz
-config WDTE = OFF              ; Desactiver le watchdog	timer
-	
+config WDTE = OFF              ; On desactive le watchdog timer
+
 PSECT   code, abs
-   
+
 ; Vecteur de reset =============================================================
 org     0x000
-goto init 
-   
+goto init
+
 ; Vecteur d'interruption haute priorite ========================================
 org     0x008
-goto High_ISR 
+goto High_ISR
 
 ; Vecteur d'interruption basse priorite ========================================
 org     0x018
-goto Low_ISR 
+goto Low_ISR
 
 ; Programme principal ==========================================================
-org 0x100   
-
-
+org 0x100
 
 init:
-    ; Initialisation 
-    bcf TRISC,0
-    bsf LATC,0
-    goto loop
+    bcf     TRISC, 0           ; RC0 en sortie
+    bsf     LATC, 0            ; on allume LD0
+    goto    loop
 
 loop:
-    ; Boucle infinie
-    goto loop
+    goto    loop               ; boucle infinie, on ne fait rien
 
-; Routines d'interruption ======================================================    
+; Routines d'interruption ======================================================
 High_ISR:
-    retfie
-    
-Low_ISR:  
-    retfie
-     
+    retfie                     ; pas utilisee dans ce TP
+
+Low_ISR:
+    retfie                     ; pas utilisee dans ce TP
+
 end
